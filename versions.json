@@ -3,110 +3,36 @@
     "alpine-default": "alpine3.24",
     "debian-default": "trixie",
     "variants": {
-      "alpine3.23": [
-        "amd64",
-        "arm64v8"
-      ],
-      "alpine3.24": [
-        "amd64",
-        "arm64v8"
-      ],
-      "bookworm": [
-        "amd64",
-        "arm64v8",
-        "ppc64le"
-      ],
-      "bookworm-slim": [
-        "amd64",
-        "arm64v8",
-        "ppc64le"
-      ],
-      "trixie": [
-        "amd64",
-        "arm64v8",
-        "ppc64le",
-        "s390x"
-      ],
-      "trixie-slim": [
-        "amd64",
-        "arm64v8",
-        "ppc64le",
-        "s390x"
-      ]
+      "alpine3.23": ["+arm64-musl"],
+      "alpine3.24": ["+arm64-musl"],
+      "bookworm": ["-s390x"],
+      "bookworm-slim": ["-s390x"],
+      "trixie": [],
+      "trixie-slim": []
     }
   },
   "26": {
     "alpine-default": "alpine3.24",
     "debian-default": "trixie",
     "variants": {
-      "alpine3.23": [
-        "amd64",
-        "arm64v8"
-      ],
-      "alpine3.24": [
-        "amd64",
-        "arm64v8"
-      ],
-      "bookworm": [
-        "amd64",
-        "arm64v8",
-        "ppc64le"
-      ],
-      "bookworm-slim": [
-        "amd64",
-        "arm64v8",
-        "ppc64le"
-      ],
-      "trixie": [
-        "amd64",
-        "arm64v8",
-        "ppc64le",
-        "s390x"
-      ],
-      "trixie-slim": [
-        "amd64",
-        "arm64v8",
-        "ppc64le",
-        "s390x"
-      ]
+      "alpine3.23": ["+arm64-musl"],
+      "alpine3.24": ["+arm64-musl"],
+      "bookworm": ["-s390x"],
+      "bookworm-slim": ["-s390x"],
+      "trixie": [],
+      "trixie-slim": []
     }
   },
   "24": {
     "alpine-default": "alpine3.24",
     "debian-default": "bookworm",
     "variants": {
-      "alpine3.23": [
-        "amd64",
-        "arm64v8",
-        "s390x"
-      ],
-      "alpine3.24": [
-        "amd64",
-        "arm64v8",
-        "s390x"
-      ],
-      "bookworm": [
-        "amd64",
-        "arm64v8",
-        "ppc64le"
-      ],
-      "bookworm-slim": [
-        "amd64",
-        "arm64v8",
-        "ppc64le"
-      ],
-      "trixie": [
-        "amd64",
-        "arm64v8",
-        "ppc64le",
-        "s390x"
-      ],
-      "trixie-slim": [
-        "amd64",
-        "arm64v8",
-        "ppc64le",
-        "s390x"
-      ]
+      "alpine3.23": ["+arm64-musl"],
+      "alpine3.24": ["+arm64-musl"],
+      "bookworm": ["-s390x"],
+      "bookworm-slim": ["-s390x"],
+      "trixie": [],
+      "trixie-slim": []
     }
   },
   "22": {
@@ -114,43 +40,21 @@
     "debian-default": "bookworm",
     "variants": {
       "alpine3.23": [
-        "amd64",
-        "arm32v6",
-        "arm32v7",
-        "arm64v8",
-        "s390x"
+        "+arm32v6-musl",
+        "+arm32v7-musl",
+        "+arm64-musl",
+        "+s390x-musl"
       ],
       "alpine3.24": [
-        "amd64",
-        "arm32v6",
-        "arm32v7",
-        "arm64v8",
-        "s390x"
+        "+arm32v6-musl",
+        "+arm32v7-musl",
+        "+arm64-musl",
+        "+s390x-musl"
       ],
-      "bookworm": [
-        "amd64",
-        "arm32v7",
-        "arm64v8",
-        "ppc64le"
-      ],
-      "bookworm-slim": [
-        "amd64",
-        "arm32v7",
-        "arm64v8",
-        "ppc64le"
-      ],
-      "trixie": [
-        "amd64",
-        "arm64v8",
-        "ppc64le",
-        "s390x"
-      ],
-      "trixie-slim": [
-        "amd64",
-        "arm64v8",
-        "ppc64le",
-        "s390x"
-      ]
+      "bookworm": ["-s390x"],
+      "bookworm-slim": ["-s390x"],
+      "trixie": [],
+      "trixie-slim": []
     }
   }
 }

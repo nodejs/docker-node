@@ -29,6 +29,22 @@ try {
     let latestVersion = officialIndexJson.find((indexVersion) =>
       indexVersion.version.startsWith(`v${supportedVersion}`),
     );
+    let releaseFiles = [];
+    await fetch(
+      `https://nodejs.org/dist/${latestVersion.version}/SHASUMS256.txt`,
+    )
+      .then((response) => response.text())
+      .then((body) => {
+        releaseFiles = body.split('\n');
+      });
+
+    let arches = new Map();
+    releaseFiles.forEach((line) => {
+      let file = line.match(/(?<sha>.*)\s{2}.*-linux-(?<arch>.*)\.tar\.gz/);
+      if (file) {
+        arches.set(file.groups['arch'], file.groups['sha']);
+      }
+    });
 
     console.log(`\tLatest version: ${latestVersion.version}
 \tReleased: ${latestVersion.date}
@@ -44,7 +60,8 @@ try {
           'version'
         ];
 
-      const arches = supportedVersions[supportedVersion].variants[variant];
+      const archesOverrides =
+        supportedVersions[supportedVersion].variants[variant];
 
       let baseImage;
       let archString = '';
@@ -55,15 +72,20 @@ try {
         ).toString();
 
         baseImage = `alpine:${variant.replace(/alpine/, '')}`;
-        if (arches.includes('amd64'))
+        if (arches.has('x64-musl'))
           archString += `x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;; \\\n        `;
-        if (arches.includes('arm64v8'))
+        if (arches.has('arm64-musl') || archesOverrides.includes('+arm64-musl'))
           archString += `aarch64) OPENSSL_ARCH=linux-aarch64;; \\\n        `;
-        if (arches.includes('arm32v6') || arches.includes('arm32v7'))
+        if (
+          arches.has('arm32v6-musl') ||
+          archesOverrides.includes('+arm32v6-musl') ||
+          arches.has('arm32v7-musl') ||
+          archesOverrides.includes('+arm32v7-musl')
+        )
+          // TODO: Remove with Node.js v22 EOL
           archString += `arm*) OPENSSL_ARCH=linux-armv4;; \\\n        `;
-        if (arches.includes('ppc64le'))
-          archString += `ppc64le) OPENSSL_ARCH=linux-ppc64le;; \\\n        `;
-        if (arches.includes('s390x'))
+        if (arches.has('s390x-musl') || archesOverrides.includes('+s390x-musl'))
+          // TODO: Remove with Node.js v22 EOL
           archString += `s390x) OPENSSL_ARCH=linux-s390x;; \\\n        `;
         archString += '*) echo "unsupported architecture"; exit 1 ;; \\';
       } else if (variant.endsWith('-slim')) {
@@ -71,15 +93,16 @@ try {
           resolve(import.meta.dirname, 'Dockerfile-slim.template'),
         ).toString();
         baseImage = `debian:${variant}`;
-        if (arches.includes('amd64'))
+        if (arches.has('x64'))
           archString += `amd64) ARCH='x64' OPENSSL_ARCH='linux-x86_64';; \\\n      `;
-        if (arches.includes('ppc64le'))
+        if (arches.has('ppc64le') && !archesOverrides.includes('-ppc64le'))
           archString += `ppc64el) ARCH='ppc64le' OPENSSL_ARCH='linux-ppc64le';; \\\n      `;
-        if (arches.includes('s390x'))
+        if (arches.has('s390x') && !archesOverrides.includes('-s390x'))
           archString += `s390x) ARCH='s390x' OPENSSL_ARCH='linux*-s390x';; \\\n      `;
-        if (arches.includes('arm64v8'))
+        if (arches.has('arm64') && !archesOverrides.includes('-arm64'))
           archString += `arm64) ARCH='arm64' OPENSSL_ARCH='linux-aarch64';; \\\n      `;
-        if (arches.includes('arm32v7'))
+        if (arches.has('armv7l') && !archesOverrides.includes('-armv7l'))
+          // TODO: Remove with Node.js v22 EOL
           archString += `armhf) ARCH='armv7l' OPENSSL_ARCH='linux-armv4';; \\\n      `;
         archString += '*) echo "unsupported architecture"; exit 1 ;; \\';
       } else {
@@ -87,15 +110,15 @@ try {
           resolve(import.meta.dirname, 'Dockerfile-debian.template'),
         ).toString();
         baseImage = `buildpack-deps:${variant}`;
-        if (arches.includes('amd64'))
-          archString += `amd64) ARCH='x64';; \\\n    `;
-        if (arches.includes('ppc64le'))
+        if (arches.has('x64')) archString += `amd64) ARCH='x64';; \\\n    `;
+        if (arches.has('ppc64le') && !archesOverrides.includes('-ppc64le'))
           archString += `ppc64el) ARCH='ppc64le';; \\\n    `;
-        if (arches.includes('s390x'))
+        if (arches.has('s390x') && !archesOverrides.includes('-s390x'))
           archString += `s390x) ARCH='s390x';; \\\n    `;
-        if (arches.includes('arm64v8'))
+        if (arches.has('arm64') && !archesOverrides.includes('-arm64'))
           archString += `arm64) ARCH='arm64';; \\\n    `;
-        if (arches.includes('arm32v7'))
+        if (arches.has('armv7l') && !archesOverrides.includes('-armv7l'))
+          // TODO: Remove with Node.js v22 EOL
           archString += `armhf) ARCH='armv7l';; \\\n    `;
         archString += '*) echo "unsupported architecture"; exit 1 ;; \\';
       }

@@ -1,13 +1,13 @@
 {
   "27": {
-    "alpine-default": "alpine3.24",
+    "alpine-default": "alpine3.25",
     "debian-default": "trixie",
     "variants": {
-      "alpine3.23": [
+      "alpine3.24": [
         "amd64",
         "arm64v8"
       ],
-      "alpine3.24": [
+      "alpine3.25": [
         "amd64",
         "arm64v8"
       ],
@@ -36,14 +36,14 @@
     }
   },
   "26": {
-    "alpine-default": "alpine3.24",
+    "alpine-default": "alpine3.25",
     "debian-default": "trixie",
     "variants": {
-      "alpine3.23": [
+      "alpine3.24": [
         "amd64",
         "arm64v8"
       ],
-      "alpine3.24": [
+      "alpine3.25": [
         "amd64",
         "arm64v8"
       ],
@@ -72,15 +72,15 @@
     }
   },
   "24": {
-    "alpine-default": "alpine3.24",
+    "alpine-default": "alpine3.25",
     "debian-default": "bookworm",
     "variants": {
-      "alpine3.23": [
+      "alpine3.24": [
         "amd64",
         "arm64v8",
         "s390x"
       ],
-      "alpine3.24": [
+      "alpine3.25": [
         "amd64",
         "arm64v8",
         "s390x"
@@ -110,17 +110,17 @@
     }
   },
   "22": {
-    "alpine-default": "alpine3.24",
+    "alpine-default": "alpine3.25",
     "debian-default": "bookworm",
     "variants": {
-      "alpine3.23": [
+      "alpine3.24": [
         "amd64",
         "arm32v6",
         "arm32v7",
         "arm64v8",
         "s390x"
       ],
-      "alpine3.24": [
+      "alpine3.25": [
         "amd64",
         "arm32v6",
         "arm32v7",

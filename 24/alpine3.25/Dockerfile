@@ -1,6 +1,6 @@
 FROM alpine:3.25
 
-ENV NODE_VERSION=24.23.0
+ENV NODE_VERSION=24.24.0
 
 RUN addgroup -g 1000 node \
     && adduser -u 1000 -G node -s /bin/sh -D node \

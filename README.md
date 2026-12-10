@@ -28,6 +28,7 @@ The official Node.js docker image, made with love by the node community.
   - [`node:bookworm`](#nodebookworm)
   - [`node:trixie`](#nodetrixie)
   - [`node:slim`](#nodeslim)
+  - [`node:current*` (deprecation and removal)](#nodecurrent-deprecation-and-removal)
 - [Long Term Support (LTS)](#long-term-support-lts)
 - [Release Availability](#release-availability)
 - [License](#license)
@@ -228,6 +229,23 @@ only contains the minimal packages needed to run `node`. Unless you are working
 in an environment where _only_ the Node.js image will be deployed and you have
 space constraints, we highly recommend using the default image of this
 repository.
+
+### `node:current*` (deprecation and removal)
+
+`current*` shared tags are deprecated and will be removed when Node.js 27 transitions
+to a non-Alpha release, planned for 2027-04-22.
+
+To update your tag usage, convert shared `current*` tags by dropping this prefix.
+For example, `node:current-alpine3.25` is replaced by `node:alpine3.25`.
+Replace `node:current` with the equivalent `node:latest`.
+
+After a 6 month Current phase, each release line converts to LTS (Long Term Support),
+as described in [Release types](https://github.com/nodejs/node#release-types).
+At this point there is no longer any other release line in a Current phase,
+so continuing to use `current*` Docker tags would misleading.
+
+For background information, refer to the blog post
+[Evolving the Node.js Release Schedule](https://nodejs.org/en/blog/announcements/evolving-the-nodejs-release-schedule).
 
 ## Long Term Support (LTS)
 

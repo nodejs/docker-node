@@ -40,9 +40,8 @@ try {
 
       const localVersion =
         'v' +
-        currentDockerfile.match(/NODE_VERSION=(?<version>\d*\.\d*\.\d)/).groups[
-          'version'
-        ];
+        currentDockerfile.match(/NODE_VERSION=(?<version>\d*\.\d*\.\d.*)/)
+          .groups['version'];
 
       const arches = supportedVersions[supportedVersion].variants[variant];
 

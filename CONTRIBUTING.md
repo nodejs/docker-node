@@ -12,6 +12,7 @@ Thank you for your contribution. Here are guidelines for contributing to the doc
 - [Discussion Areas](#discussion-areas)
 - [Prerequisites](#prerequisites)
 - [Pull requests](#pull-requests)
+- [Commit messages](#commit-messages)
 - [Linting](#linting)
 - [Link checks](#link-checks)
 - [Version Updates](#version-updates)
@@ -79,6 +80,27 @@ git checkout -b my-branch
 ```
 
 Make changes in your branch and then submit your contribution as a [pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork) (PR), targeting the branch `main`.
+
+## Commit messages
+
+Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) for commit messages and pull request titles. The format is:
+
+```text
+<type>[optional scope]: <description>
+```
+
+For example:
+
+```text
+feat: add Alpine 3.25 support
+fix: capture the extra alpha suffix in the version regex
+docs: deprecate current-family shared tags
+chore(deps): bump eslint from 10.15.0 to 10.16.0
+```
+
+Common types include `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, and `chore`. Use `!` after the type or scope, or a `BREAKING CHANGE` footer, to mark a breaking change.
+
+Automated pull requests, such as those from Dependabot or the Node.js release tooling, may use a different format.
 
 ## Linting
 

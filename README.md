@@ -242,7 +242,7 @@ Replace `node:current` with the equivalent `node:latest`.
 After a 6 month Current phase, each release line converts to LTS (Long Term Support),
 as described in [Release types](https://github.com/nodejs/node#release-types).
 At this point there is no longer any other release line in a Current phase,
-so continuing to use `current*` Docker tags would misleading.
+so continuing to use `current*` Docker tags would be misleading.
 
 For background information, refer to the blog post
 [Evolving the Node.js Release Schedule](https://nodejs.org/en/blog/announcements/evolving-the-nodejs-release-schedule).

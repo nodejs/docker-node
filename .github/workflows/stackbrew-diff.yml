@@ -19,15 +19,17 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           path: docker-node
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Check out official-images
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: docker-library/official-images
           path: official-images
+          persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: docker-node/.nvmrc
 
@@ -55,9 +57,9 @@ jobs:
               echo
               echo "The generated Stackbrew file differs from the current official-images file:"
               echo
-              echo '```diff'
+              echo '##`##`diff'
               cat "$diff_file"
-              echo '```'
+              echo '##`##`'
             } >> "$GITHUB_STEP_SUMMARY"
           else
             echo "diff failed with exit code $diff_status" >&2

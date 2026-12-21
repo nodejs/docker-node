@@ -57,9 +57,9 @@ jobs:
               echo
               echo "The generated Stackbrew file differs from the current official-images file:"
               echo
-              echo '##`##`diff'
+              echo '```diff'
               cat "$diff_file"
-              echo '##`##`'
+              echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
           else
             echo "diff failed with exit code $diff_status" >&2

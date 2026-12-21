@@ -1,0 +1,65 @@
+name: Stackbrew Diff
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  stackbrew-diff:
+    name: Stackbrew diff
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out docker-node pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: docker-node
+          fetch-depth: 0
+
+      - name: Check out official-images
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: docker-library/official-images
+          path: official-images
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: docker-node/.nvmrc
+
+      - name: Generate Stackbrew metadata
+        working-directory: docker-node
+        run: node ./stackbrew.mjs "$RUNNER_TEMP/stackbrew-generated"
+
+      - name: Add Stackbrew diff to job summary
+        shell: bash
+        run: |
+          diff_file="$RUNNER_TEMP/stackbrew.diff"
+          diff_status=0
+
+          diff -u official-images/library/node "$RUNNER_TEMP/stackbrew-generated" > "$diff_file" || diff_status=$?
+
+          if [ "$diff_status" -eq 0 ]; then
+            {
+              echo "## Stackbrew diff"
+              echo
+              echo "No differences from the current `official-images/library/node` file."
+            } >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$diff_status" -eq 1 ]; then
+            {
+              echo "## Stackbrew diff"
+              echo
+              echo "The generated Stackbrew file differs from the current official-images file:"
+              echo
+              echo ' ```diff'
+              cat "$diff_file"
+              echo ' ```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "diff failed with exit code $diff_status" >&2
+            exit "$diff_status"
+          fi

@@ -47,7 +47,7 @@ jobs:
             {
               echo "## Stackbrew diff"
               echo
-              echo "No differences from the current `official-images/library/node` file."
+              echo "No differences from the current official-images/library/node file."
             } >> "$GITHUB_STEP_SUMMARY"
           elif [ "$diff_status" -eq 1 ]; then
             {
@@ -55,9 +55,9 @@ jobs:
               echo
               echo "The generated Stackbrew file differs from the current official-images file:"
               echo
-              echo ' ```diff'
+              echo '```diff'
               cat "$diff_file"
-              echo ' ```'
+              echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
           else
             echo "diff failed with exit code $diff_status" >&2

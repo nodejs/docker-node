@@ -67,8 +67,19 @@ for (const majorVersion of localVersions) {
     let tags;
 
     if (isAlpha) {
-      // Only push explicit variants during the Alpha phase
-      tags = [`${nodejsOrgReleaseInfo.version.substring(1)}-${variant}`];
+      let fullVersion = nodejsOrgReleaseInfo.version.substring(1);
+      let majorVer = fullVersion.split('.')[0];
+
+      tags = [`${fullVersion}-${variant}`];
+      tags.push(`${majorVer}-alpha-${variant}`);
+
+      if (variant === defaultAlpine) {
+        tags.push(`${majorVer}-alpha-alpine`);
+      } else if (variant === defaultDebian) {
+        tags.push(`${majorVer}-alpha`);
+      } else if (variant === defaultSlim) {
+        tags.push(`${majorVer}-alpha-slim`);
+      }
     } else {
       let fullVersion = nodejsOrgReleaseInfo.version.match(
         /v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)/,

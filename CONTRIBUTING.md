@@ -17,6 +17,7 @@ Thank you for your contribution. Here are guidelines for contributing to the doc
 - [Version Updates](#version-updates)
   - [Image Creation Automation](#image-creation-automation)
   - [Image Creation Manually](#image-creation-manually)
+- [Releaser key updates](#releaser-key-updates)
 - [Adding dependencies to the base images](#adding-dependencies-to-the-base-images)
 - [Developer's Certificate of Origin 1.1](#developers-certificate-of-origin-11)
 
@@ -174,6 +175,24 @@ To set up a version update pull request, see the [Pull Requests](#pull-requests)
 When a new Node.js release line is expected, additional preparation is necessary, including updates to the
 [versions.json](./versions.json) file and creation of a major version directory, populated with generated files.
 This task is undertaken by members of the repo team above.
+
+## Releaser key updates
+
+Releaser keys are stored in [`keys/node.keys`](https://github.com/nodejs/docker-node/blob/main/keys/node.keys).
+These are used to verify the Node.js binaries.
+
+A check to ensure that the [`keys/node.keys`](https://github.com/nodejs/docker-node/blob/main/keys/node.keys) file
+is in sync with its source of truth
+[`gpg-only-active-keys/pubring.kbx`](https://github.com/nodejs/release-keys/blob/main/gpg-only-active-keys/pubring.kbx)
+is done once a week on Mondays at 12:00 UTC through the workflow
+[Automatically update Node.js team release keys](https://github.com/nodejs/docker-node/actions/workflows/automatic-release-keys.yml).
+If differences are found, a PR is created to update the file.
+A repo maintainer can also manually trigger the workflow outside of this schedule.
+
+Avoid creating a PR manually to update
+[`keys/node.keys`](https://github.com/nodejs/docker-node/blob/main/keys/node.keys)
+unless there are exceptional reasons to bypass the automated process.
+CI checks that any changes are in sync with the keyring on https://github.com/nodejs/release-keys.
 
 ## Adding dependencies to the base images
 
